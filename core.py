@@ -79,6 +79,9 @@ def sync_object_data_name(obj, prefs):
         if obj.data.name != new_data_name:
             force_rename(obj, new_data_name, old_data_name)
 
+        if prefs.resync:
+            obj.name = new_data_name
+
 
 def strip_affixes(name, prefixes, suffixes):
     """Remove any matching prefix/suffix in lists from name to avoid duplicates"""
