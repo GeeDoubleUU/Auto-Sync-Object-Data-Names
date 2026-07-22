@@ -114,20 +114,18 @@ def get_per_object_affixes(obj, prefs):
 
 
 def force_rename(obj, new_data_name, old_data_name):
-    """Temporarily rename the conflicting data block"""
+    """Swap names with the conflicting data block"""
     obj_type = (obj.type, obj.empty_display_type if obj.type == 'EMPTY' else None)
 
     _, data_col_str = OBJECT_TYPE_MAPPING.get(obj_type)
 
     data_col = getattr(bpy.data, data_col_str)
 
-    root_name, _, _ = old_data_name.rpartition('.')
-
     temp_name = ''.join(random.choices(string.ascii_letters + string.digits, k=random.randint(5, 25)))
 
     data_col[new_data_name].name = temp_name
     obj.data.name = new_data_name
-    data_col[temp_name].name = root_name + ".001"  # Here Blender should automatically find the lowest increment
+    data_col[temp_name].name = old_data_name
 
 
 MULTI_USER_OBJECT_DATA = set()
